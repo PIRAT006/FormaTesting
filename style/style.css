@@ -1,0 +1,199 @@
+* {
+  font-family: "Playfair Display", serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1e2a36;
+  font-family: Arial;
+  color: white;
+}
+
+a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.container {
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.main {
+  height: 100vh;
+  background: url("../img/Rectangle.svg") center/cover no-repeat;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 48px;
+  color: rgb(212, 193, 127);
+  text-align: center;
+}
+
+.contacts {
+  margin-top: 40px;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+.features {
+  padding: 80px 0;
+}
+.features .container {
+  display: flex;
+  justify-content: space-between;
+}
+.features .feature {
+  text-align: center;
+  width: 200px;
+}
+.features .feature img {
+  margin-bottom: 20px;
+}
+
+.apartments {
+  padding: 100px 0;
+}
+.apartments h2 {
+  color: #d4c17f;
+  margin-bottom: 50px;
+}
+
+.apartments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.apartment {
+  position: relative;
+}
+.apartment img {
+  width: 100%;
+}
+.apartment p {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
+
+.cta {
+  padding: 100px 0;
+}
+.cta h2 {
+  font-size: 48px;
+  color: rgb(212, 193, 127);
+}
+
+.form {
+  display: flex;
+  gap: 20px;
+}
+.form input {
+  padding: 15px;
+  border: none;
+  width: 200px;
+}
+.form .btn {
+  background: #d4c17f;
+  border: none;
+  padding: 15px 40px;
+  cursor: pointer;
+}
+
+.footer {
+  padding: 60px 0;
+  background: #10171e;
+}
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 400;
+  padding-bottom: 0;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+.nav {
+  display: flex;
+  width: 92px;
+  height: 16px;
+  left: 974px;
+  top: 55px;
+  font-family: "Raleway";
+  font-style: normal;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  position: absolute;
+  width: 44px;
+  height: 16px;
+  left: 1106px;
+  top: 55px;
+  font-family: "Raleway";
+  font-style: normal;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  position: absolute;
+  width: 119px;
+  height: 16px;
+  left: 1190px;
+  top: 55px;
+  font-family: "Raleway";
+  font-style: normal;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  position: absolute;
+  width: 66px;
+  height: 16px;
+  left: 1449px;
+  top: 55px;
+  font-family: "Raleway";
+  font-style: normal;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  position: absolute;
+  width: 60px;
+  height: 16px;
+  left: 1349px;
+  top: 55px;
+  font-family: "Raleway";
+  font-style: normal;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  padding-top: 25px;
+  margin-bottom: 100px;
+}
+.header img {
+  margin-right: 300px;
+}
+.header a {
+  padding-right: 25px;
+}
+.header nav {
+  margin-top: 20px;
+}
+
+/*# sourceMappingURL=style.css.map */

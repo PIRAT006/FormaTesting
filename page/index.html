@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/style.css">
+    <title>HouseVOP</title>
+</head>
+
+<body>
+
+<section class="main">
+<header class="header">
+<div class="logo">
+<img src="../img/Logotip.svg">
+</div> 
+<nav><a href="">О комплексе</a></nav>
+<nav><a href="">Район</a></nav>
+<nav><a href="">Каталог квартир</a></nav>
+<nav><a href="">Ипотека</a></nav>
+<nav><a href="">Контакты</a></nav>
+</header>
+
+<div class="main-content">
+
+<h1>
+Жилой комплекс<br>
+в историческом центре
+</h1>
+
+<center>
+<div class="mouse">
+<button style="border:none;background:none;cursor:pointer;">
+    <img src="../img/mouse.svg" width="50">
+</button>
+</center>
+</div>
+
+<div class="contacts">
+<span>Наб. реки Фонтанки 10-15</span>
+<span>8 (812) 123-45-67</span>
+</div>
+
+</div>
+</section>
+
+<section id="1" class="features">
+<div class="container">
+
+<div class="feature">
+<img src="../img/park.svg">
+<p>Рядом исторические парки и скверы</p>
+</div>
+
+<div class="feature">
+<img src="../img/dom.svg">
+<p>Полностью обустроенный</p>
+</div>
+
+<div class="feature">
+<img src="../img/fontan.svg">
+<p>10 фонтанов на территории</p>
+</div>
+
+<div class="feature">
+<img src="../img/bike.svg">
+<p>6 км велодорожек</p>
+</div>
+
+</div>
+</section>
+
+<section class="apartments">
+<div class="container">
+
+<h2>Наши квартиры</h2>
+
+<div class="apartments-grid">
+
+<div class="apartment">
+<img src="../img/loft1.svg">
+<p>Лофт — 3 этажа</p>
+</div>
+
+<div class="apartment">
+<img src="../img/loft2.svg">
+<p>Лофт — 2 этажа</p>
+</div>
+
+<div class="apartment">
+<img src="../img/loft1.svg">
+<p>Лофт — 3 этажа</p>
+</div>
+
+<div class="apartment">
+<img src="../img/loft2.svg">
+<p>Лофт — 2 этажа</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ФОРМА -->
+<section class="cta">
+<div class="container">
+<h2>Хотите получить фидбек?</h2>
+
+<form id="feedback-form">
+<input type="text" name="name" placeholder="Ваше имя" required>
+<input type="email" name="email" placeholder="Ваш email" required>
+<input type="tel" name="phone" placeholder="Ваш телефон" required>
+<textarea name="message" placeholder="Ваше сообщение" required></textarea>
+
+<button class="btn" type="submit">Отправить</button>
+</form>
+</div>
+</section>
+
+<section class="map">
+<img src="../img/map.webp" usemap="#image-map">
+
+<map name="image-map">
+<area alt="School" coords="709,446,1029,270" shape="rect">
+<area alt="home" coords="442,760,129" shape="circle">
+</map>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-logo">HouseVOP</div>
+
+<div class="footer-menu">
+<a href="#">О комплексе</a>
+<a href="#">Район</a>
+<a href="#">Каталог квартир</a>
+<a href="#">Ипотека</a>
+<a href="#">Контакты</a>
+</div>
+
+<div class="footer-contacts">
+<p>Наб. реки Фонтанки 10-15</p>
+<p>8 (812) 123-45-67</p>
+</div>
+</div>
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+// ===== ВСТАВЬ СВОИ ДАННЫЕ =====
+const TELEGRAM_TOKEN = '7963917947:AAHhGIybRrTOGlv1Dd0DHkdOQ22qs5nvL7k';
+const TELEGRAM_CHAT_ID = '1135942095';
+
+const EMAILJS_PUBLIC_KEY = '24jEPUFKRfhn0VXQs';
+const EMAILJS_SERVICE_ID = 'service_g9x2k3w';
+const EMAILJS_TEMPLATE_ID = 'template_0cy4taf';
+
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
+// ===== СКРОЛЛ (ПОЧИНЕН) =====
+document.querySelector('.mouse button').addEventListener('click', function () {
+    document.getElementById('1').scrollIntoView({
+        behavior: 'smooth'
+    });
+});
+
+// ===== TELEGRAM =====
+async function sendToTelegram(data) {
+    const text = `
+📩 Новая заявка
+
+👤 ${data.name}
+📧 ${data.email}
+📞 ${data.phone}
+📝 ${data.message}
+    `;
+
+    try {
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: text
+            })
+        });
+
+        const result = await res.json();
+        return result.ok;
+    } catch {
+        return false;
+    }
+}
+
+// ===== EMAILJS =====
+async function sendToEmail(data) {
+    try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            form_type: "Заявка с сайта",
+            from_name: data.name,
+            from_email: data.email,
+            phone: data.phone,
+            message: data.message,
+            date: new Date().toLocaleString("ru-RU")
+        });
+
+        return true;
+    } catch (error) {
+        console.error("EmailJS ошибка:", error);
+        return false;
+    }
+}
+
+// ===== ФОРМА =====
+document.getElementById("feedback-form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const form = e.target;
+
+    const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        message: form.message.value.trim()
+    };
+
+    const btn = form.querySelector("button");
+    btn.disabled = true;
+    btn.textContent = "Отправка...";
+
+    const tg = await sendToTelegram(data);
+    const em = await sendToEmail(data);
+
+    if (tg || em) {
+        alert("Заявка отправлена ✅");
+        form.reset();
+    } else {
+        alert("Ошибка ❌");
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Отправить";
+});
+</script>
+
+</body>
+</html>

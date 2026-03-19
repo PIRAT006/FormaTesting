@@ -1,0 +1,229 @@
+*{
+    font-family: "Playfair Display", serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+background:#1e2a36;
+font-family: Arial;
+color:white;
+}
+a {color: #FFFFFF; text-decoration: none;}
+.container{
+width:1200px;
+margin:0 auto;
+}
+.main{
+    
+height:100vh;
+background:url("../img/Rectangle.svg") center/cover no-repeat;
+align-items:center;
+justify-content:center;
+
+}
+//Главное//
+h1{
+font-size:48px;
+color: rgba(212, 193, 127, 1);
+text-align: center;
+;
+}
+
+//Контакты//
+.contacts{
+margin-top:40px;
+display:flex;
+gap:40px;
+justify-content:center;
+}
+//Жёлтые иконки с хуйнёй//
+.features{
+padding:80px 0;
+
+.container{
+   
+display:flex;
+justify-content:space-between;
+}
+
+.feature{
+text-align:center;
+width:200px;
+}
+
+.feature img{
+margin-bottom:20px;
+}
+}
+//Квартирочки//
+.apartments{
+padding:100px 0;
+h2{
+color:#d4c17f;
+margin-bottom:50px;
+}
+}
+
+//Сетка квартир//
+.apartments-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+}
+
+.apartment{
+position:relative;
+img{
+width:100%;
+}
+p{
+position:absolute;
+bottom:20px;
+left:20px;
+}
+}
+//Секция фидбека//
+.cta{
+padding:100px 0;
+ 
+ h2 {
+        font-size:48px;
+color: rgba(212, 193, 127, 1);
+    }
+}
+//Сама форма фидбека//
+.form{
+display:flex;
+gap:20px;
+
+input{
+padding:15px;
+border:none;
+width:200px;
+
+}
+//Кнопочка//
+.btn{
+background:#d4c17f;
+border:none;
+padding:15px 40px;
+cursor:pointer;
+}
+}
+
+.footer{
+padding:60px 0;
+background:#10171e;
+
+.container{
+display:flex;
+justify-content:space-between;
+}
+}
+.logo {
+font-weight: 400;
+padding-bottom: 0;
+line-height: 100%;
+letter-spacing: 0%;
+
+}
+//Менюшка в углу справа//
+
+.nav {
+
+
+
+
+
+// О комплексе //
+
+display: flex;
+width: 92px;
+height: 16px;
+left: 974px;
+top: 55px;
+
+font-family: 'Raleway';
+font-style: normal;
+font-size: 14px;
+line-height: 16px;
+letter-spacing: 0.05em;
+
+color: #FFFFFF;
+
+// Район //
+
+position: absolute;
+width: 44px;
+height: 16px;
+left: 1106px;
+top: 55px;
+
+font-family: 'Raleway';
+font-style: normal;
+font-size: 14px;
+line-height: 16px;
+letter-spacing: 0.05em;
+
+color: #FFFFFF;
+
+// Каталог квартир //
+
+position: absolute;
+width: 119px;
+height: 16px;
+left: 1190px;
+top: 55px;
+
+font-family: 'Raleway';
+font-style: normal;
+font-size: 14px;
+line-height: 16px;
+letter-spacing: 0.05em;
+
+color: #FFFFFF;
+
+// Контакты //
+
+position: absolute;
+width: 66px;
+height: 16px;
+left: 1449px;
+top: 55px;
+
+font-family: 'Raleway';
+font-style: normal;
+font-size: 14px;
+line-height: 16px;
+letter-spacing: 0.05em;
+
+color: #FFFFFF;
+
+// Ипотека //
+
+position: absolute;
+width: 60px;
+height: 16px;
+left: 1349px;
+top: 55px;
+
+font-family: 'Raleway';
+font-style: normal;
+font-size: 14px;
+line-height: 16px;
+letter-spacing: 0.05em;
+color: #FFFFFF;
+
+}
+
+.header {
+        display: flex;
+        justify-content: center;
+        padding-top: 25px;
+        margin-bottom: 100px;
+        img {margin-right: 300px;}
+        a {padding-right: 25px;}
+        nav {margin-top: 20px;}
+    }
+    
