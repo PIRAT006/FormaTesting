@@ -102,7 +102,6 @@
 </div>
 </section>
 
-<!-- ФОРМА -->
 <section class="cta">
 <div class="container">
 <h2>Хотите получить фидбек?</h2>
@@ -146,11 +145,11 @@
 </div>
 </footer>
 
-<!-- EmailJS -->
+
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <script>
-// ===== ВСТАВЬ СВОИ ДАННЫЕ =====
+
 const TELEGRAM_TOKEN = '7963917947:AAHhGIybRrTOGlv1Dd0DHkdOQ22qs5nvL7k';
 const TELEGRAM_CHAT_ID = '1135942095';
 
@@ -160,14 +159,14 @@ const EMAILJS_TEMPLATE_ID = 'template_0cy4taf';
 
 emailjs.init(EMAILJS_PUBLIC_KEY);
 
-// ===== СКРОЛЛ (ПОЧИНЕН) =====
+
 document.querySelector('.mouse button').addEventListener('click', function () {
     document.getElementById('1').scrollIntoView({
         behavior: 'smooth'
     });
 });
 
-// ===== TELEGRAM =====
+
 async function sendToTelegram(data) {
     const text = `
 📩 Новая заявка
@@ -195,7 +194,7 @@ async function sendToTelegram(data) {
     }
 }
 
-// ===== EMAILJS =====
+
 async function sendToEmail(data) {
     try {
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
@@ -214,7 +213,7 @@ async function sendToEmail(data) {
     }
 }
 
-// ===== ФОРМА =====
+
 document.getElementById("feedback-form").addEventListener("submit", async function(e) {
     e.preventDefault();
 
